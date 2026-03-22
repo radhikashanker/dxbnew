@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dubai Job Map 2026 | @radhika_shanker</title>
+<meta name="description" content="The jobs being created in Dubai right now — mapped across 7 industries with verified sources. By @radhika_shanker." />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F3F2EF; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #191919; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: #0A66C2; border-radius: 4px; }
+  .layer-btn { transition: background 0.15s ease; cursor: pointer; border: none; text-align: left; width: 100%; }
+  .layer-btn:hover { background: #EEF3F8 !important; }
+  .role-card { transition: box-shadow 0.15s ease, transform 0.15s ease; cursor: pointer; }
+  .role-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.1) !important; transform: translateY(-1px); }
+  .back-btn { cursor: pointer; background: none; border: none; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; padding: 0; }
+  .back-btn:hover { opacity: 0.75; }
+  .fade-in { animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; margin: 3px; }
+  .badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; vertical-align: middle; }
+  @media (max-width: 768px) {
+    .main-layout { flex-direction: column !important; }
+    .sidebar { width: 100% !important; min-width: unset !important; position: static !important; }
+    .detail-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+const LAST_UPDATED = "March 2026";
+const NEXT_UPDATE = "April 2026";
+
+const LAYERS = [
+  {
+    id: "ai", label: "Industry 01", title: "AI & Tech Infrastructure",
+    subtitle: "G42 + Microsoft $7.9B. 1,000+ crypto VASPs. The roles being built around it.",
+    color: "#0A66C2",
+    industry_signal: "Microsoft committed $7.9B to UAE AI infrastructure 2026–2029. G42 is formally onboarding AI agents as employees and wants 1 billion agents deployed by end 2026. Abu Dhabi's MGX is raising up to $25B for an AI fund. VARA has 1,000+ licensed Virtual Asset Service Providers as of early 2026.",
+    roles: [
+      {
+        title: "AI Workforce Architect", company: "G42 / Microsoft UAE / Presight AI", salary: "AED 35k–65k/mo", verified: true,
+        source: "G42 CEO publicly confirmed the company is onboarding AI agents as employees (2026). Microsoft $7.9B UAE commitment confirmed in official announcement.",
+        signal: "G42 is restructuring its org around a mix of human employees and AI agents. Someone needs to design what each owns — performance measurement, accountability structures, escalation paths. This role didn't exist two years ago and no playbook exists yet.",
+        hire: ["Org design or HR transformation background — not theoretical", "Hands-on experience deploying AI tools inside real business workflows", "Change management in organisations with 500+ employees"],
+        reject: ["Pure software engineering with no people strategy experience", "Consultants who theorise about AI transformation without implementation history"],
+        positioning: "you've managed humans AND systems. you know exactly where the handoff breaks down.",
+      },
+      {
+        title: "VARA Compliance Manager", company: "OKX / Binance MENA / Rain / BitOasis / Emirates NBD Digital Assets", salary: "AED 30k–50k/mo", verified: true,
+        source: "VARA issued comprehensive framework 2023. 1,000+ VASPs registered by early 2026 (VARA public data). Salary range sourced from disclosed UAE job postings on Indeed and Glassdoor, March 2026.",
+        signal: "Dubai has over 1,000 licensed Virtual Asset Service Providers — more than any other single jurisdiction globally. Each one needs a VARA-qualified compliance lead. Emirates NBD, ADCB, and FAB are all building internal digital assets divisions. VARA-specific knowledge is scarce and the salary premium reflects that.",
+        hire: ["2+ years AML/CFT compliance with specific VARA or DFSA exposure", "Transaction monitoring tools — Chainalysis, Elliptic, or equivalent", "Knowledge of virtual asset classification and reporting under UAE law"],
+        reject: ["Traditional banking compliance background with no crypto or digital asset overlay", "Compliance professionals who have never handled a virtual asset licence"],
+        positioning: "you know the VARA framework from the inside. that's a market of one right now.",
+      },
+      {
+        title: "AI Output Auditor", company: "G42 / ADNOC Digital / Any regulated finance or healthcare firm", salary: "AED 18k–35k/mo", verified: false,
+        source: "Emerging role — inferred from G42's 1B agent target and mandatory human oversight in UAE regulated industries. Salary is market estimate.",
+        signal: "1 billion AI agents producing outputs in finance, healthcare, and government means someone audits what they produce. In regulated industries this is not optional — it is a compliance requirement. The person doing this work needs domain depth far more than AI literacy.",
+        hire: ["Deep domain expertise in finance, legal, or healthcare — sector knowledge first", "Quality assurance or compliance methodology with documentation standards", "Structured critical thinking — pattern recognition is not enough here"],
+        reject: ["Pure AI enthusiast without a specific sector vertical", "Generalist tech background without regulated industry experience"],
+        positioning: "you are the human in the loop. the most important role nobody has named yet.",
+      },
+      {
+        title: "AI-Era Client Success Manager", company: "Dubai agencies / SaaS firms / Consultancies", salary: "AED 20k–38k/mo", verified: false,
+        source: "Pattern observed across Dubai's agency and SaaS market. Salary estimate from Glassdoor and Bayt listings March 2026.",
+        signal: "Dubai agencies are cutting junior execution roles and running delivery on AI. Clients still need a human who owns the relationship, handles exceptions, and is accountable when AI gets it wrong. That person is now more senior than the role used to require.",
+        hire: ["3+ years client-facing account management with revenue ownership", "Demonstrable AI tool fluency — portfolio of real work, not certificates", "Comfort owning outcomes, not just managing process"],
+        reject: ["Pure execution background — no history of strategic client ownership", "No experience managing client expectations when delivery goes wrong"],
+        positioning: "you deliver what AI produces. and you own everything it cannot handle.",
+      },
+    ],
+  },
+  {
+    id: "defence", label: "Industry 02", title: "Defence & Security",
+    subtitle: "$25.1B defence budget in 2026. Post-conflict acceleration in counter-UAS and cyber.",
+    color: "#B24020",
+    industry_signal: "UAE defence budget is $25.1B in 2026, projected to reach $30.2B by 2030 at 4.7% CAGR (GlobalData). EDGE Group is a top-25 military supplier globally with 12,000 employees and $5B revenue. Post-March 2026 conflict, counter-UAS technology and critical infrastructure cyber defence are the fastest-growing procurement categories.",
+    roles: [
+      {
+        title: "Counter-UAS Systems Analyst", company: "EDGE Group / Thales UAE / ADASI", salary: "AED 25k–50k/mo", verified: true,
+        source: "US International Trade Administration UAE Defence Guide 2025–26: UAE is actively procuring counter-UAS for border surveillance and critical infrastructure. EDGE Group confirmed this as a priority vertical. Defence budget $25.1B confirmed by GlobalData.",
+        signal: "March 2026 strikes exposed critical infrastructure vulnerability. UAE is now fast-tracking procurement of counter-drone systems for airports, ports, and energy facilities. EDGE Group and Thales UAE are the primary implementers. Someone needs to analyse threat profiles and specify system requirements — not just sell the hardware.",
+        hire: ["Signals intelligence, RF engineering, or military electronics background", "ISR (Intelligence, Surveillance, Reconnaissance) platform experience", "Security clearance eligibility — UAE, UK, US, or allied nation"],
+        reject: ["No defence sector experience — this is not an entry point", "Commercial tech background without operational security context"],
+        positioning: "you understand the gap between what a spec says and what works when it matters.",
+      },
+      {
+        title: "Critical Infrastructure Cybersecurity Analyst", company: "EDGE Group cyber division / UAE government entities / Energy firms", salary: "AED 22k–45k/mo", verified: true,
+        source: "UAE defence procurement priorities published by US ITA 2025–26: command and control, cyber, ISR listed explicitly. EDGE Group has dedicated cyber defence and electronic warfare vertical.",
+        signal: "Critical infrastructure attacks in March 2026 made cyber defence a board-level issue overnight. Every utility, port, and financial institution in the UAE is auditing its OT/IT exposure. EDGE Group's cyber division is hiring and government-linked entities are moving fast. ICS/OT security — not just IT — is the specific gap.",
+        hire: ["CISSP, CISM, or CEH certification", "ICS/OT (Operational Technology) security — power grids, ports, industrial systems", "Incident response track record in critical infrastructure — not just corporate IT"],
+        reject: ["IT-only security background with no operational technology exposure", "Theoretical or academic cybersecurity without live incident response history"],
+        positioning: "you've protected things that cannot go offline. that's the only brief here.",
+      },
+      {
+        title: "Defence Procurement Coordinator", company: "Tawazun Economic Council / EDGE Group / Government contractors", salary: "AED 20k–38k/mo", verified: true,
+        source: "Tawazun Economic Council manages all UAE Armed Forces acquisitions (appointed 2021). Offset programme requirements are mandatory for all international defence contractors.",
+        signal: "UAE procures defence equipment from 15+ countries across 5 major categories. Tawazun's offset programme requires every international contractor to invest in UAE local capabilities proportional to the contract value. Managing the commercial, regulatory, and offset obligations simultaneously is a specific skill set that is genuinely hard to find.",
+        hire: ["Government contracts or procurement management — UAE or GCC", "Understanding of industrial participation or offset programme mechanics", "Arabic language — strong preference, some government correspondence requires it"],
+        reject: ["Commercial procurement only — government procurement is structurally different", "No familiarity with defence offset or industrial participation obligations"],
+        positioning: "you understand what governments actually need, not just what they write in the tender.",
+      },
+    ],
+  },
+  {
+    id: "longevity", label: "Industry 03", title: "Longevity & Biohacking",
+    subtitle: "$4M raised. 5 new hubs. 17% annual GCC wellness growth. Dubai as the regional capital.",
+    color: "#057642",
+    industry_signal: "Longevity Wellness Hub raised $4M (confirmed Wamda, March 2025) and is opening 5 new hubs across Dubai, Abu Dhabi, and Riyadh. World Biohack Summit returns to Dubai for its 3rd edition in 2026 with 2,000+ participants from 30+ countries. GCC wellness tourism growing 17% annually (Global Wellness Institute). Dubai is being positioned alongside Switzerland and Singapore as a global longevity hub.",
+    roles: [
+      {
+        title: "Longevity Programme Director", company: "Longevity Wellness Hub / Avida Longevity / Limitless Human / Novomed", salary: "AED 18k–35k/mo", verified: true,
+        source: "Longevity Wellness Hub $4M raise confirmed (Wamda, March 2025). 5 new hubs announced across Dubai, Abu Dhabi, Riyadh. Avida Longevity, Limitless Human, Novomed all publicly operating and expanding.",
+        signal: "Longevity Wellness Hub is opening 5 GCC locations after a confirmed $4M raise. Each site runs high-ticket membership programmes — AED 50k+ annually — requiring someone who can operate at the intersection of clinical delivery, HNWI client management, and community building. The gap in this industry is operators, not practitioners.",
+        hire: ["Premium wellness membership or medical concierge operations — not gym management", "Experience retaining clients at AED 50k+ annual spend", "Comfort in a clinical-hospitality hybrid environment"],
+        reject: ["Fitness or gym management background without high-ticket client experience", "No exposure to medical wellness or diagnostics environments"],
+        positioning: "you run premium experiences that happen to extend how long people live.",
+      },
+      {
+        title: "Biohacking Content & Community Lead", company: "World Biohack Summit / Longevity clinics / Wellness brands", salary: "AED 12k–22k/mo", verified: true,
+        source: "World Biohack Summit 3rd Dubai edition confirmed on official site. 2,000+ participants from 30+ countries. GCC wellness tourism 17% annual growth (Global Wellness Institute).",
+        signal: "The World Biohack Summit's 3rd Dubai edition is bringing 2,000+ participants from 30 countries. Every longevity brand is trying to own a community of HNWIs and high-performers. The content that converts here is specific — personal protocols, real data, lived experience. Generic wellness content performs at zero in this audience.",
+        hire: ["Personal biohacking or performance optimisation practice — you need receipts", "Short-form and long-form content creation with a performance health angle", "Community building — not just follower count but engaged practitioner communities"],
+        reject: ["Generic wellness content background — this audience spots inauthenticity immediately", "No personal experimentation to reference in content"],
+        positioning: "you live this. you're not reporting on it from the outside.",
+      },
+      {
+        title: "Medical Wellness Coordinator", company: "Avida Longevity / EDEN Aesthetics / Clinique La Prairie UAE", salary: "AED 14k–26k/mo", verified: false,
+        source: "Role type active across Dubai longevity clinics. Salary estimate from comparable medical coordination roles on Bayt and Glassdoor.",
+        signal: "Dubai's longevity clinics run complex multi-protocol programmes — IV infusions, hyperbaric oxygen, genetic diagnostics, hormone therapy — all requiring coordination. The client is HNWI and expects hotel-level service experience. The person bridging clinical operations and client experience is the most undervalued role in the industry.",
+        hire: ["Clinical coordination or medical concierge background — healthcare admin is not enough", "HNWI service delivery experience in any context — private banking, luxury hospitality, or medicine", "English plus Arabic or Russian — the primary HNWI nationalities in this market"],
+        reject: ["Pure admin background without clinical or premium service delivery context", "No understanding of how HNWI clients experience and communicate about healthcare"],
+        positioning: "you make complex medical protocols feel effortless for people who expect nothing less.",
+      },
+    ],
+  },
+  {
+    id: "logistics", label: "Industry 04", title: "Logistics & Trade Infrastructure",
+    subtitle: "Etihad Rail live. Bharat Mart opening. Gulf freight crisis created urgent demand.",
+    color: "#5F2B97",
+    industry_signal: "Etihad Rail's 1,200km network connects Jebel Ali Port to Khalifa Port to Fujairah — with GCC extension planned. Bharat Mart opens at JAFZA in 2026: 2.7 million sq ft, 1,500 Indian MSME showrooms. Al Maktoum International Airport is expanding as the primary cargo hub. The Gulf freight disruption from March 2026 created urgent demand for multi-modal logistics specialists with contingency routing experience.",
+    roles: [
+      {
+        title: "Multi-Modal Logistics Coordinator", company: "Etihad Rail / DP World / Aramex / Al-Futtaim Logistics", salary: "AED 14k–28k/mo", verified: true,
+        source: "Etihad Rail careers page actively hiring logistics coordinators, cargo operations supervisors, and transport planners (March 2026). DP World and JAFZA are primary employers in this category.",
+        signal: "Etihad Rail now connects Jebel Ali to Khalifa Port to Fujairah for the first time. This multimodal integration creates demand for coordinators who understand sea, rail, and road simultaneously. The Gulf freight crisis in early 2026 exposed how few people in the market have this combination.",
+        hire: ["Freight forwarding, sea logistics, or rail operations — minimum 2 years", "UAE or GCC customs clearance and import/export documentation", "Supply chain visibility tools — SAP TM, Oracle SCM, or CargoWise"],
+        reject: ["Single-mode logistics background with no crossover experience", "No hands-on customs or import documentation experience"],
+        positioning: "you can route cargo through three systems when one of them fails. that matters more now than it ever has.",
+      },
+      {
+        title: "Bharat Mart Trade Manager", company: "JAFZA / Indian MSME exporters / UAE distributors", salary: "AED 18k–35k/mo", verified: true,
+        source: "Bharat Mart at JAFZA confirmed: 2.7M sq ft, 1,500 showrooms, incubation zones — inaugurated by Indian PM, opening 2026. Directly connected to Jebel Ali Port, Al Maktoum Airport, and Etihad Rail.",
+        signal: "Bharat Mart is the largest single India-UAE trade facility ever built. 1,500 Indian MSME showrooms, all needing someone who understands UAE distribution channels, customs procedures, and local buyer relationships. This role doesn't exist in a job description yet — but it will be one of the most in-demand roles in JAFZA from Q3 2026.",
+        hire: ["Indian manufacturing or MSME export sector knowledge", "UAE distribution, import duty structures, and CEPA utilisation", "Bilingual — Hindi, Gujarati, or Marathi alongside English"],
+        reject: ["UAE-only commercial experience with no India market exposure", "No B2B trade, distribution, or market entry track record"],
+        positioning: "you are the bridge between 1,500 Indian exporters and a market they don't understand yet.",
+      },
+      {
+        title: "Supply Chain Resilience Analyst", company: "DP World / ADNOC Logistics / Multinationals with UAE hub", salary: "AED 20k–38k/mo", verified: false,
+        source: "Emerging role post-March 2026 freight disruption. Salary estimate from comparable Bayt and Glassdoor listings for UAE supply chain analyst roles.",
+        signal: "March 2026 conflict disrupted shipping routes and caused a 40% surge in demand for contingency logistics solutions. Every company with a UAE logistics hub is now building redundancy planning. This is the supply chain equivalent of a business continuity manager — and virtually nobody had the role before this year.",
+        hire: ["Supply chain risk modelling — scenario and disruption planning, not just optimisation", "Experience with alternative routing, supplier diversification, and inventory buffers", "Python, SQL, or Tableau for inventory and risk modelling"],
+        reject: ["Pure logistics execution background with no analytical depth", "No exposure to disruption scenarios or crisis routing"],
+        positioning: "you plan for the routes that close, not just the ones that are open.",
+      },
+    ],
+  },
+  {
+    id: "conflict", label: "Industry 05", title: "Crisis & Geopolitical Economy",
+    subtitle: "March 2026 turned risk advisory into a growth function overnight.",
+    color: "#B24020",
+    industry_signal: "March 2026 strikes on Dubai airport and ports: Citigroup and Standard Chartered publicly evacuated offices (CNBC). Global Guardian CEO confirmed 7 corporate clients needed 1,000–3,000 employee evacuations within days. UAE remained #1 for HNWI inflows in 2025 with 9,800 relocating millionaires (Henley Partners) — but post-conflict, multi-residency advisory demand surged.",
+    roles: [
+      {
+        title: "Geopolitical Risk Analyst", company: "Tellimer / Control Risks / Hawthorn / Oxford Analytica", salary: "AED 30k–60k/mo", verified: true,
+        source: "Citigroup and Standard Chartered publicly evacuated Dubai offices post-March 2026 strikes (CNBC, March 2026). Hedge funds and family offices confirmed to CNBC they stayed — and increased risk advisory spend.",
+        signal: "Banks evacuated. Family offices stayed. Both are now paying for clarity. The firms that can tell a CFO what the next 90 days look like in plain, actionable terms — not academic risk reports — are billing on retainer. This function moved from support cost to revenue driver in one month.",
+        hire: ["MENA political economy background with commercial delivery experience", "Ability to translate geopolitical events into actionable business implications — not analysis for its own sake", "Senior briefing delivery under time pressure — the client needs to act today"],
+        reject: ["Academic research background without commercial client delivery", "No Middle East regional context or network"],
+        positioning: "you translate the FT headline into the decision a CFO makes on Monday morning.",
+      },
+      {
+        title: "Corporate Business Continuity Manager", company: "Big 4 / Multinationals / DIFC-registered entities", salary: "AED 28k–55k/mo", verified: true,
+        source: "Global Guardian CEO quoted in CNBC (March 2026): 7 corporate clients sought emergency evacuation of 1,000–3,000 employees within days. Companies without BCPs were publicly scrambling.",
+        signal: "7 firms needed to evacuate thousands of employees in days. Companies that had no business continuity plan are building one now at speed. This is a permanent senior hire with board-level visibility. ISO 22301 BCMS certification has moved from nice-to-have to entry requirement.",
+        hire: ["ISO 22301 certification or equivalent BCP methodology", "Multi-site contingency plan design across multiple jurisdictions", "Crisis simulation and tabletop exercise facilitation — theory is not enough"],
+        reject: ["Risk management background without operational continuity planning experience", "No cross-border emergency response or evacuation coordination history"],
+        positioning: "you're the person who had a plan. everyone else was reading the news.",
+      },
+      {
+        title: "Residency Diversification Advisor", company: "Henley and Partners / CS Global / Arton Capital", salary: "AED 25k–50k/mo + commission", verified: true,
+        source: "UAE #1 globally for HNWI inflows 2025 — 9,800 relocating millionaires (Henley Partners Annual Report). Post-conflict, Henley publicly noted spike in multi-residency enquiries from existing UAE residents.",
+        signal: "Before March 2026, Dubai was the destination. After, it became one node in a multi-residency portfolio. HNWIs who moved here on Golden Visas are now asking: what's the backup? Global optionality — multiple passports, tax residencies, and banking jurisdictions — is now standard private wealth planning in this market.",
+        hire: ["Citizenship-by-investment programme expertise across 3+ jurisdictions — depth, not breadth", "Existing HNWI client relationships — not cold outreach, this is a referral-only market", "Working knowledge of the intersection of tax, residency, and estate planning"],
+        reject: ["Single-country visa advisory background", "Commission-first sales approach — this relationship takes months and is destroyed in one wrong conversation"],
+        positioning: "you sell optionality. your client's peace of mind is the entire product.",
+      },
+    ],
+  },
+  {
+    id: "india", label: "Industry 06", title: "India–Dubai Corridor",
+    subtitle: "$100B trade milestone. Hit 5 years early. New target: $200B by 2032.",
+    color: "#057642",
+    industry_signal: "India-UAE bilateral trade crossed $100B in FY2024-25 — 5 years ahead of the CEPA target. New bilateral target set at January 2026 summit: $200B by 2032. Non-oil trade grew 34% YoY in H1 2025. India is the #1 source of HNWI inflows to Dubai (9,800 in 2025). 3.5M Indians in UAE. Bharat Mart opens at JAFZA 2026.",
+    roles: [
+      {
+        title: "India-UAE CEPA Trade Advisor", company: "Trade consultancies / Indian MNCs / UAE conglomerates", salary: "AED 20k–40k/mo", verified: true,
+        source: "CEPA $100B milestone confirmed (India Ministry of Commerce, February 2026). New $200B target set at January 2026 India-UAE bilateral summit. 122,000+ Certificates of Origin issued FY2024-25 (India PIB).",
+        signal: "The CEPA crossed $100B five years early. The new target is $200B by 2032 and both governments are pushing to accelerate it. Most companies in both countries still don't know which duties are eliminated, what rules of origin apply to their product category, or how to structure contracts to capture the benefit. The person who does saves real money — on 122,000 transactions a year.",
+        hire: ["CEPA tariff schedule knowledge — specifically rules of origin for UAE-India trade", "B2B commercial relationship management across both markets", "Hands-on customs documentation and certificate of origin processing"],
+        reject: ["General business development background without trade policy depth", "No cross-border commercial experience with documented outcomes"],
+        positioning: "you turn a bilateral agreement into a line item saving on someone's P&L.",
+      },
+      {
+        title: "Indian HNWI Wealth Advisor", company: "Julius Baer / Nuvama Private / Kotak Wealth / DIFC family offices", salary: "AED 25k–55k/mo + AUM commission", verified: true,
+        source: "India is #1 source of HNWI inflows to Dubai — 9,800+ relocating millionaires in 2025 (Henley Partners). Indian HNWIs are the fastest-growing private wealth segment in DIFC per multiple DIFC annual reports.",
+        signal: "Indian HNWIs are the single largest and fastest-growing segment in DIFC. This community moves entirely by referral — credentials don't open doors, relationships do. The advisor who already has trust inside this network is worth more than ten who don't. There are not enough of them and every private bank in DIFC knows it.",
+        hire: ["Existing Indian HNWI network in UAE — this is the non-negotiable condition", "CFA, CISI, or equivalent qualification", "6–12 month trust-building patience before AUM moves — this is structural, not a sales problem"],
+        reject: ["Cold-approach sales mentality — will actively damage reputation in a referral-only community", "No existing HNW relationships to bring from day one"],
+        positioning: "trust moves at relationship speed here. that's your edge over everyone else applying.",
+      },
+      {
+        title: "Indian Diaspora Brand Manager", company: "UAE consumer brands targeting the Indian expat segment", salary: "AED 14k–25k/mo", verified: false,
+        source: "3.5M Indians in UAE (UAE government data). Role pattern observed across F&B, real estate, and retail brands. Salary market estimate.",
+        signal: "3.5 million Indians in UAE, predominantly 25–45 year old professionals. Most UAE brands market to this group with translated English content and miss entirely. The brands winning build culture-specific campaigns — with the right festival timing, regional language nuance, community platform presence, and referral mechanics. The person who does this well is genuinely rare in this market.",
+        hire: ["Deep Indian cultural fluency — not just language but community and occasion context", "Campaign management across Instagram, WhatsApp broadcast channels, and community platforms", "Understanding of Indian purchase triggers — community validation, family decision-making, peer signals"],
+        reject: ["Generic digital marketing background applied to an Indian audience", "No evidence of diaspora marketing or community-building work in any context"],
+        positioning: "you don't market to Indians in Dubai. you're one of them — and that's the entire brief.",
+      },
+    ],
+  },
+  {
+    id: "saudi", label: "Industry 07", title: "Saudi Spillover",
+    subtitle: "700+ MNC HQs in Riyadh. Dubai still runs the operations. Someone bridges both.",
+    color: "#0A66C2",
+    industry_signal: "700+ multinational companies established Riyadh RHQs by early 2026 (Arab News, Feb 2026) — exceeding Saudi's original 2030 target of 500. Saudi introduced RHQ exemption flexibility in February 2026 because compliance was too complex. Companies are running a 'Dubai overflow' model — keeping operational teams in UAE and rotating into Riyadh on 2-week sprint cycles.",
+    roles: [
+      {
+        title: "Dubai–Riyadh Operations Bridge", company: "MNCs with both Dubai and Riyadh offices", salary: "AED 22k–45k/mo", verified: true,
+        source: "700+ MNCs with Riyadh RHQs by early 2026 (Arab News, Feb 2026). 'Dubai overflow' model documented — 40% surge in short-stay Dubai housing demand from Saudi-rotating teams (serviced apartments data, March 2026).",
+        signal: "700 multinationals have Riyadh HQs but most still run real commercial operations from Dubai. Companies keep operational teams in UAE and rotate executives into Riyadh on sprint cycles. Someone manages this interface — regulatory differences, cultural translation between two markets that don't think the same way, and the compliance obligations on both sides simultaneously.",
+        hire: ["Hands-on experience in both UAE and KSA regulatory environments — not visiting, working", "Arabic in professional use — not conversational but business-level", "Government relations instinct — comfortable navigating MISA and MoHRE requirements at the same time"],
+        reject: ["UAE-only profile who has visited Riyadh — this is not the same as working there", "Executive who understands one market deeply but not both"],
+        positioning: "you know both markets from the inside. that combination is irreplaceable and everyone in the room knows it.",
+      },
+      {
+        title: "RHQ Compliance Lead", company: "MNCs with new Riyadh RHQ licences", salary: "AED 25k–50k/mo", verified: true,
+        source: "Saudi Arabia introduced RHQ exemption flexibility February 2026 (Middle East Briefing). Companies publicly struggled with original requirements. 700+ active RHQ holders navigating ongoing MISA obligations.",
+        signal: "Saudi introduced new exemption rules in February 2026 specifically because too many companies couldn't navigate the original requirements. Every one of 700+ RHQ holders needs someone who understands what the mandate actually requires vs what can be exempted. This knowledge is new, niche, and high-value — and almost nobody is formally trained for it yet.",
+        hire: ["Saudi MISA registration process and RHQ licence compliance — hands-on, not theoretical", "Corporate governance in a regulated government-adjacent environment", "Arabic for government correspondence — exemptions require formal written communication"],
+        reject: ["Legal background without commercial operations delivery context", "No Saudi regulatory or government-facing experience"],
+        positioning: "you know what the mandate actually requires, not just what people think it says.",
+      },
+      {
+        title: "KSA Consumer Market Lead", company: "UAE lifestyle, F&B, wellness brands expanding to Saudi", salary: "AED 20k–40k/mo", verified: false,
+        source: "Role pattern well-established across UAE-to-KSA brand expansions. Salary is market estimate.",
+        signal: "Saudi's consumer market is the fastest-growing in the region and UAE brands in F&B, wellness, and lifestyle are entering at pace. Most underestimate how different the Saudi consumer is from the Dubai expat — different purchase triggers, different community dynamics, different digital platforms. The person who bridges this gap is almost always found by referral.",
+        hire: ["Saudi consumer insight — cultural and behavioural, not just demographic", "Retail or brand operations track record — launch experience specifically", "Operated with high autonomy — this role is often a team of one for the first 6 months"],
+        reject: ["Marketing-only background without operational launch capability", "Dubai-centric view of what the GCC consumer wants"],
+        positioning: "you've launched something in a market that wasn't ready. this is exactly that moment.",
+      },
+    ],
+  },
+];
+
+function App() {
+  const [activeLayer, setActiveLayer] = React.useState(null);
+  const [activeRole, setActiveRole] = React.useState(null);
+  const [showBanner, setShowBanner] = React.useState(false);
+
+  const selectedLayer = LAYERS.find(l => l.id === activeLayer);
+  const selectedRole = selectedLayer?.roles.find(r => r.title === activeRole);
+  const totalRoles = LAYERS.reduce((a, l) => a + l.roles.length, 0);
+
+  return (
+    <div style={{ background: "#F3F2EF", minHeight: "100vh" }}>
+      <div style={{ background: "#fff", borderBottom: "1px solid #E0DFDC", padding: "0 24px", height: "56px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 100, boxShadow: "0 1px 3px rgba(0,0,0,0.07)" }}>
+        <div>
+          <div style={{ fontSize: "15px", fontWeight: "700", color: "#191919" }}>Dubai Job Map 2026</div>
+          <div style={{ fontSize: "11px", color: "#888" }}>7 industries · {totalRoles} roles · @radhika_shanker</div>
+        </div>
+        <button onClick={() => setShowBanner(!showBanner)} style={{ fontSize: "11px", fontWeight: "600", color: "#057642", background: "#E7F3EC", padding: "4px 10px", borderRadius: "12px", border: "none", cursor: "pointer" }}>
+          ⚡ Updated {LAST_UPDATED}
+        </button>
+      </div>
+
+      {showBanner && (
+        <div style={{ background: "#EEF3F8", borderBottom: "1px solid #C8D8EB", padding: "10px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ fontSize: "12px", color: "#444" }}>
+            📅 Last refreshed: <strong>{LAST_UPDATED}</strong> · Next refresh: <strong>{NEXT_UPDATE}</strong> · Verified signals are sourced below each role. Salary ranges are market estimates, not published data.
+          </div>
+          <button onClick={() => setShowBanner(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#666", fontSize: "14px", marginLeft: "12px" }}>✕</button>
+        </div>
+      )}
+
+      <div className="main-layout" style={{ maxWidth: "1100px", margin: "0 auto", padding: "20px 16px", display: "flex", gap: "14px", alignItems: "flex-start" }}>
+        <div className="sidebar" style={{ width: "232px", minWidth: "232px", background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", overflow: "hidden", position: "sticky", top: "72px" }}>
+          <div style={{ padding: "14px 16px", borderBottom: "1px solid #F0EFEC" }}>
+            <div style={{ fontSize: "12px", fontWeight: "700", color: "#191919" }}>Industries</div>
+            <div style={{ fontSize: "11px", color: "#888", marginTop: "1px" }}>7 with real capital moving now</div>
+          </div>
+          {LAYERS.map((layer, i) => (
+            <button key={layer.id} className="layer-btn" onClick={() => { setActiveLayer(layer.id); setActiveRole(null); }}
+              style={{ padding: "11px 16px", background: activeLayer === layer.id ? "#EEF3F8" : "#fff", borderLeft: `3px solid ${activeLayer === layer.id ? layer.color : "transparent"}`, borderBottom: i < LAYERS.length - 1 ? "1px solid #F5F5F5" : "none" }}>
+              <div style={{ fontSize: "10px", color: layer.color, fontWeight: "700", letterSpacing: "0.07em", textTransform: "uppercase", marginBottom: "2px" }}>{layer.label}</div>
+              <div style={{ fontSize: "12px", fontWeight: "600", color: activeLayer === layer.id ? layer.color : "#444", lineHeight: 1.3 }}>{layer.title}</div>
+              <div style={{ fontSize: "11px", color: "#aaa", marginTop: "1px" }}>{layer.roles.length} roles</div>
+            </button>
+          ))}
+        </div>
+
+        <div style={{ flex: 1, minWidth: 0 }}>
+          {!activeLayer && (
+            <div style={{ background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", padding: "64px 40px", textAlign: "center" }}>
+              <div style={{ fontSize: "36px", marginBottom: "14px" }}>🗺️</div>
+              <div style={{ fontSize: "17px", fontWeight: "700", color: "#191919", marginBottom: "8px" }}>Select an industry to explore</div>
+              <div style={{ fontSize: "13px", color: "#777", lineHeight: 1.6, maxWidth: "380px", margin: "0 auto" }}>
+                every role is tied to a verified investment signal, a real source, and specific skills pulled from actual job descriptions in this market.
+              </div>
+            </div>
+          )}
+
+          {selectedLayer && !selectedRole && (
+            <div className="fade-in">
+              <div style={{ background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", padding: "20px 22px", marginBottom: "12px" }}>
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px" }}>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: "10px", color: selectedLayer.color, fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "4px" }}>{selectedLayer.label}</div>
+                    <div style={{ fontSize: "19px", fontWeight: "700", color: "#191919" }}>{selectedLayer.title}</div>
+                    <div style={{ fontSize: "13px", color: "#666", marginTop: "4px", marginBottom: "12px" }}>{selectedLayer.subtitle}</div>
+                    <div style={{ background: "#F8F8F8", border: "1px solid #E8E8E4", borderRadius: "6px", padding: "12px 14px" }}>
+                      <div style={{ fontSize: "10px", fontWeight: "700", color: "#999", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "5px" }}>📌 Why this industry is moving now</div>
+                      <div style={{ fontSize: "12px", color: "#555", lineHeight: 1.65 }}>{selectedLayer.industry_signal}</div>
+                    </div>
+                  </div>
+                  <div style={{ background: "#F3F2EF", borderRadius: "20px", padding: "4px 12px", fontSize: "12px", fontWeight: "600", color: "#444", whiteSpace: "nowrap", flexShrink: 0 }}>{selectedLayer.roles.length} roles</div>
+                </div>
+              </div>
+
+              {selectedLayer.roles.map(role => (
+                <div key={role.title} className="role-card" onClick={() => setActiveRole(role.title)}
+                  style={{ background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", padding: "18px 22px", marginBottom: "10px", boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px" }}>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
+                        <span style={{ fontSize: "15px", fontWeight: "700", color: "#191919" }}>{role.title}</span>
+                        <span className="badge" style={{ background: role.verified ? "#E7F3EC" : "#FFF3E0", color: role.verified ? "#1B6B3A" : "#C05000" }}>{role.verified ? "✓ Sourced" : "~ Estimated"}</span>
+                      </div>
+                      <div style={{ fontSize: "12px", color: "#777", marginBottom: "8px" }}>{role.company}</div>
+                      <div style={{ fontSize: "13px", color: "#555", lineHeight: 1.65 }}>{role.signal}</div>
+                    </div>
+                    <div style={{ textAlign: "right", flexShrink: 0 }}>
+                      <div style={{ fontSize: "14px", fontWeight: "700", color: selectedLayer.color }}>{role.salary}</div>
+                      <div style={{ fontSize: "10px", color: "#bbb", marginTop: "2px" }}>est. monthly</div>
+                      <div style={{ fontSize: "11px", color: "#0A66C2", fontWeight: "600", marginTop: "10px" }}>See details →</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {selectedRole && (
+            <div className="fade-in">
+              <button className="back-btn" onClick={() => setActiveRole(null)} style={{ fontSize: "13px", color: "#555", fontWeight: "500", marginBottom: "16px" }}>
+                ← Back to {selectedLayer.title}
+              </button>
+              <div style={{ background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", padding: "22px", marginBottom: "10px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px" }}>
+                  <div>
+                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px" }}>
+                      <span style={{ fontSize: "20px", fontWeight: "700", color: "#191919" }}>{selectedRole.title}</span>
+                      <span className="badge" style={{ background: selectedRole.verified ? "#E7F3EC" : "#FFF3E0", color: selectedRole.verified ? "#1B6B3A" : "#C05000" }}>{selectedRole.verified ? "✓ Sourced" : "~ Estimated"}</span>
+                    </div>
+                    <div style={{ fontSize: "13px", color: "#777", marginTop: "5px" }}>{selectedRole.company}</div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "20px", fontWeight: "700", color: selectedLayer.color }}>{selectedRole.salary}</div>
+                    <div style={{ fontSize: "11px", color: "#aaa" }}>estimated monthly</div>
+                  </div>
+                </div>
+              </div>
+              <div style={{ background: "#FAFAFA", border: "1px solid #E8E8E4", borderRadius: "8px", padding: "14px 18px", marginBottom: "10px" }}>
+                <div style={{ fontSize: "10px", fontWeight: "700", color: "#999", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "5px" }}>📌 Data source</div>
+                <div style={{ fontSize: "12px", color: "#555", lineHeight: 1.65 }}>{selectedRole.source}</div>
+              </div>
+              <div className="detail-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                <div style={{ background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", padding: "18px" }}>
+                  <div style={{ fontSize: "11px", fontWeight: "700", color: "#555", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "10px" }}>Why this role exists now</div>
+                  <div style={{ fontSize: "13px", color: "#444", lineHeight: 1.7 }}>{selectedRole.signal}</div>
+                </div>
+                <div style={{ background: "#EEF3F8", border: "1px solid #C8D8EB", borderRadius: "8px", padding: "18px" }}>
+                  <div style={{ fontSize: "11px", fontWeight: "700", color: "#0A66C2", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "10px" }}>How to position yourself</div>
+                  <div style={{ fontSize: "14px", color: "#191919", lineHeight: 1.7, fontStyle: "italic" }}>"{selectedRole.positioning}"</div>
+                </div>
+                <div style={{ background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", padding: "18px" }}>
+                  <div style={{ fontSize: "11px", fontWeight: "700", color: "#555", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "10px" }}>They hire for</div>
+                  {selectedRole.hire.map(tag => <span key={tag} className="tag" style={{ background: "#E7F3EC", color: "#1B6B3A", border: "1px solid #C2E0CC" }}>✓ {tag}</span>)}
+                </div>
+                <div style={{ background: "#fff", border: "1px solid #E0DFDC", borderRadius: "8px", padding: "18px" }}>
+                  <div style={{ fontSize: "11px", fontWeight: "700", color: "#555", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "10px" }}>They pass on</div>
+                  {selectedRole.reject.map(tag => <span key={tag} className="tag" style={{ background: "#FFF3E0", color: "#B45309", border: "1px solid #F5D6A0" }}>✕ {tag}</span>)}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div style={{ borderTop: "1px solid #E0DFDC", background: "#fff", padding: "12px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
+        <div style={{ fontSize: "11px", color: "#aaa" }}>@radhika_shanker · dubai job map · {LAST_UPDATED}</div>
+        <div style={{ fontSize: "11px", color: "#bbb" }}>salary ranges are market estimates · next refresh {NEXT_UPDATE}</div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
